@@ -1,0 +1,25 @@
+version: '3.3'
+services:
+  ui:
+    build: ./GUIParqueTEC
+    container_name: frontend
+    ports:
+      - "80:80"
+    stdin_open: true
+    tty: true
+  persistencia:
+    image: mariadb:latest
+    container_name: persistencia
+    ports:
+      - 4140:3306
+    environment:
+      MARIADB_ROOT_PASSWORD: hola123!CRdb
+    volumes:
+      - /home/tecuser/data/mariadb:/var/lib/mysql
+      #- D:\test\mariadb:/var/lib/mysql
+  api:
+    build: ./ParqueaTEC
+    container_name: api
+    ports:
+      - "3030:3030"
+  
